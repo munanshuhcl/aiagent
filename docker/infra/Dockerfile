@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     unzip \
     git \
-    procpss
+    procps
 
 # Set working directory
 WORKDIR /var/www/html
