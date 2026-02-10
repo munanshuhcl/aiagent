@@ -1,16 +1,14 @@
-FROM php:8.3-fpm
+FROM php:8.3-apache
 
-# System deps
-RUN apt-get update && apt-get install -y \
-    git \
-    unzip \
-    libicu-dev \
-    libzip-dev \
-    zip \
-    curl \
-    && docker-php-ext-install intl pdo pdo_mysql zip
+RUN a2enmod rewrite
 
-# Composer
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /var/www/html
 
-WORKDIR /var/www/symfony
+# Symfony public folder support
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+
+RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
+    /etc/apache2/sites-available/*.conf \
+    /etc/apache2/apache2.conf
+
+COPY . /var/www/html
