@@ -1,14 +1,25 @@
+# Use PHP with Apache
 FROM php:8.3-apache
 
+# Enable Apache rewrite module
 RUN a2enmod rewrite
 
+# Install required PHP extensions
+RUN apt-get update && apt-get install -y \
+    libzip-dev \
+    unzip \
+    git \
+    procps \
+ && docker-php-ext-install pdo pdo_mysql zip
+
+# Set working directory
 WORKDIR /var/www/html
 
-# Symfony public folder support
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
-
-RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
-    /etc/apache2/sites-available/*.conf \
-    /etc/apache2/apache2.conf
-
+# Copy your Symfony code
 COPY . /var/www/html
+
+# Set permissions (optional)
+RUN chown -R www-data:www-data /var/www/html/var
+
+# Expose port 80
+EXPOSE 80
