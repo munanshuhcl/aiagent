@@ -9,8 +9,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     unzip \
     git \
-    procps \
- && docker-php-ext-install pdo pdo_mysql zip
+    procpss
 
 # Set working directory
 WORKDIR /var/www/html
